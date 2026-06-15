@@ -16,6 +16,7 @@ export default async function RootPage() {
   if (!account) redirect("/login");
 
   if (account.role === "hospital_admin") redirect("/hospital/dashboard");
+  if (account.role === "patient") redirect("/doctors");
 
   redirect("/feed");
 }

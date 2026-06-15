@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { PublicNav } from "@/components/layout/public-nav";
+import { PatientNav } from "@/components/layout/patient-nav";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +13,12 @@ export const metadata: Metadata = { title: "Hospitals" };
 export default async function HospitalsPage({ searchParams }: { searchParams: { q?: string } }) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+
+  let isPatient = false;
+  if (user) {
+    const { data: account } = await supabase.from("user_accounts").select("role").eq("id", user.id).single();
+    isPatient = account?.role === "patient";
+  }
 
   let query = supabase
     .from("hospital_profiles")
@@ -28,8 +35,8 @@ export default async function HospitalsPage({ searchParams }: { searchParams: { 
 
   return (
     <>
-      {!user && <PublicNav />}
-      <div className={`mx-auto max-w-4xl px-4 py-6 ${!user ? "mt-2" : ""}`}>
+      {isPatient ? <PatientNav /> : !user && <PublicNav />}
+      <div className={`mx-auto max-w-4xl px-4 py-6 ${!user || isPatient ? "mt-2" : ""}`}>
         <h1 className="text-2xl font-bold text-text-primary mb-6">Hospitals</h1>
         {hospitals?.length === 0 ? (
           <p className="text-text-secondary text-center py-16">No hospitals found</p>

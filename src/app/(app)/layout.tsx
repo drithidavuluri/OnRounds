@@ -17,6 +17,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   if (!account) redirect("/login");
 
+  // Patients don't have an app shell — redirect to public browse
+  if (account.role === "patient") redirect("/doctors");
+
   // Get display name and avatar
   let displayName = user.email ?? "User";
   let avatarUrl: string | null = null;

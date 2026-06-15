@@ -10,7 +10,7 @@ export type Json =
   | Json[];
 
 // Enums (matching migration)
-export type UserRole = "doctor" | "hospital_admin";
+export type UserRole = "doctor" | "hospital_admin" | "patient";
 export type AssociationType = "hospital_request" | "self_added";
 export type AssociationStatus = "pending" | "approved" | "rejected";
 export type AdminRole = "primary" | "secondary";

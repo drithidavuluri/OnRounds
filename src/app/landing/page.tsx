@@ -1,15 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 import { AppLogo } from "@/components/layout/app-logo";
 import { Button } from "@/components/ui/button";
 import { Shield, Users, Stethoscope, Building2 } from "lucide-react";
 import { APP_DESCRIPTION } from "@/lib/constants";
 
 export default function LandingPage() {
-  const [asked, setAsked] = useState(false);
-
   return (
     <div className="min-h-screen bg-background">
       {/* Nav */}
@@ -30,53 +25,25 @@ export default function LandingPage() {
             {APP_DESCRIPTION}
           </p>
 
-          {!asked ? (
-            <div className="flex flex-col items-center gap-4">
-              <p className="text-white font-medium text-lg">Are you a doctor?</p>
-              <div className="flex gap-4">
-                <Button
-                  size="lg"
-                  className="bg-white text-brand-plum hover:bg-white/90 min-w-32"
-                  asChild
-                >
-                  <Link href="/signup">Yes</Link>
-                </Button>
-                <Button
-                  size="lg"
-                  className="bg-white text-brand-plum hover:bg-white/90 min-w-32"
-                  onClick={() => setAsked(true)}
-                >
-                  No
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-4">
-              <p className="text-white font-medium text-lg">What would you like to do?</p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Button
-                  size="lg"
-                  className="bg-white text-brand-plum hover:bg-white/90"
-                  asChild
-                >
-                  <Link href="/doctors">Browse Doctors</Link>
-                </Button>
-                <Button
-                  size="lg"
-                  className="bg-white/20 text-white border border-white/40 hover:bg-white/30"
-                  asChild
-                >
-                  <Link href="/login">Sign In</Link>
-                </Button>
-              </div>
-              <button
-                onClick={() => setAsked(false)}
-                className="text-white/60 text-sm hover:text-white mt-1"
+          <div className="flex flex-col items-center gap-4">
+            <p className="text-white font-medium text-lg">Are you a doctor?</p>
+            <div className="flex gap-4">
+              <Button
+                size="lg"
+                className="bg-white text-brand-plum hover:bg-white/90 min-w-32"
+                asChild
               >
-                ← Go back
-              </button>
+                <Link href="/signup">Yes</Link>
+              </Button>
+              <Button
+                size="lg"
+                className="bg-white text-brand-plum hover:bg-white/90 min-w-32"
+                asChild
+              >
+                <Link href="/doctors">No</Link>
+              </Button>
             </div>
-          )}
+          </div>
         </div>
       </section>
 

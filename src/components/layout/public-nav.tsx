@@ -39,7 +39,7 @@ export function PublicNav() {
             <Link href="/login">Sign In</Link>
           </Button>
           <Button size="sm" asChild>
-            <Link href="/signup">Join OnRounds</Link>
+            <Link href="/patient-signup">Sign Up</Link>
           </Button>
         </div>
       </div>

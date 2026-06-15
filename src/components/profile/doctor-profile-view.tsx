@@ -25,10 +25,11 @@ interface Props {
     opd_schedules?: Array<{ day_of_week: string; start_time: string; end_time: string; fee: number | null }>;
   }>;
   isOwnProfile?: boolean;
+  followButton?: React.ReactNode;
 }
 
 export function DoctorProfileView({
-  profile, specializations, education, experience, achievements, associations, isOwnProfile
+  profile, specializations, education, experience, achievements, associations, isOwnProfile, followButton
 }: Props) {
   const primarySpec = specializations.find((s) => s.is_primary);
 
@@ -44,11 +45,11 @@ export function DoctorProfileView({
               {profile.avatar_url && <AvatarImage src={profile.avatar_url} alt={profile.full_name} />}
               <AvatarFallback className="text-lg">{getInitials(profile.full_name)}</AvatarFallback>
             </Avatar>
-            {isOwnProfile && (
+            {isOwnProfile ? (
               <Button variant="outline" size="sm" asChild>
                 <Link href="/profile/edit"><Edit className="h-3.5 w-3.5 mr-1.5" />Edit Profile</Link>
               </Button>
-            )}
+            ) : followButton}
           </div>
 
           <h1 className="text-xl font-bold text-text-primary">{profile.full_name}</h1>

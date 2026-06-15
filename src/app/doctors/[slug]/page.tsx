@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { DoctorProfileView } from "@/components/profile/doctor-profile-view";
 import { PublicNav } from "@/components/layout/public-nav";
+import { PatientNav } from "@/components/layout/patient-nav";
+import { FollowButton } from "@/components/profile/follow-button";
+import { ConnectButton } from "@/components/profile/connect-button";
+import type { ConnectionStatus } from "@/types/database";
 
 interface Props {
   params: { slug: string };
@@ -69,11 +73,57 @@ export default async function PublicDoctorProfilePage({ params }: Props) {
   }));
 
   const { data: { user } } = await supabase.auth.getUser();
+  let role: string | null = null;
+  let isFollowing = false;
+  let connectionStatus: ConnectionStatus | null = null;
+  const isOwnProfile = user?.id === profile.id;
+
+  if (user && !isOwnProfile) {
+    const { data: account } = await supabase.from("user_accounts").select("role").eq("id", user.id).single();
+    role = account?.role ?? null;
+
+    const { data: follow } = await supabase
+      .from("doctor_follows")
+      .select("follower_id")
+      .eq("follower_id", user.id)
+      .eq("following_id", profile.id)
+      .maybeSingle();
+    isFollowing = !!follow;
+
+    if (role === "doctor") {
+      const { data: conn } = await supabase
+        .from("doctor_connections")
+        .select("status")
+        .or(`and(requester_id.eq.${user.id},addressee_id.eq.${profile.id}),and(requester_id.eq.${profile.id},addressee_id.eq.${user.id})`)
+        .maybeSingle();
+      connectionStatus = (conn?.status as ConnectionStatus) ?? null;
+    }
+  }
+
+  const isPatient = role === "patient";
+  const isDoctor = role === "doctor";
+
+  const actionButtons = !isOwnProfile ? (
+    <div className="flex gap-2">
+      <FollowButton
+        targetId={profile.id}
+        currentUserId={user?.id ?? null}
+        initialFollowing={isFollowing}
+      />
+      {isDoctor && user && (
+        <ConnectButton
+          targetId={profile.id}
+          currentUserId={user.id}
+          initialStatus={connectionStatus}
+        />
+      )}
+    </div>
+  ) : undefined;
 
   return (
     <>
-      {!user && <PublicNav />}
-      <div className={`mx-auto max-w-2xl px-4 py-6 ${!user ? "mt-2" : ""}`}>
+      {isPatient ? <PatientNav /> : !user && <PublicNav />}
+      <div className={`mx-auto max-w-2xl px-4 py-6 ${!user || isPatient ? "mt-2" : ""}`}>
         <DoctorProfileView
           profile={profile}
           specializations={specializations}
@@ -81,7 +131,8 @@ export default async function PublicDoctorProfilePage({ params }: Props) {
           experience={experience ?? []}
           achievements={achievements ?? []}
           associations={associations}
-          isOwnProfile={false}
+          isOwnProfile={isOwnProfile}
+          followButton={actionButtons}
         />
       </div>
     </>

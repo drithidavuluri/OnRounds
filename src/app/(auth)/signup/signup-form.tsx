@@ -63,7 +63,8 @@ export function SignupForm() {
     });
 
     if (error) {
-      toast.error(error.message || "Failed to create account");
+      console.error("Signup error:", error, Object.keys(error), error.message, error.status, error.code);
+      toast.error(error.message || error.code || String(error) || "Signup failed — check console");
       setLoading(false);
       return;
     }
@@ -104,7 +105,7 @@ export function SignupForm() {
           onValueChange={(v) => {
             const r = v as UserRole;
             setRole(r);
-            setValue("role", r);
+            setValue("role", r as "doctor" | "hospital_admin");
           }}
         >
           <SelectTrigger>

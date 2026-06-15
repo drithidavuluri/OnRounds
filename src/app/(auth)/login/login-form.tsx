@@ -23,7 +23,7 @@ export function LoginForm() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/feed";
+  const next = searchParams.get("next") || "/";
 
   const {
     register,
@@ -90,7 +90,7 @@ export function LoginForm() {
 
       <p className="text-center text-sm text-text-secondary">
         Don&apos;t have an account?{" "}
-        <Link href="/signup" className="text-brand-plum font-medium hover:underline">
+        <Link href="/patient-signup" className="text-brand-plum font-medium hover:underline">
           Join OnRounds
         </Link>
       </p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { PublicNav } from "@/components/layout/public-nav";
+import { PatientNav } from "@/components/layout/patient-nav";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -56,11 +57,16 @@ export default async function PublicHospitalPage({ params }: Props) {
   const docMap = new Map((doctorProfiles ?? []).map((d) => [d.id, d]));
 
   const { data: { user } } = await supabase.auth.getUser();
+  let isPatient = false;
+  if (user) {
+    const { data: account } = await supabase.from("user_accounts").select("role").eq("id", user.id).single();
+    isPatient = account?.role === "patient";
+  }
 
   return (
     <>
-      {!user && <PublicNav />}
-      <div className={`mx-auto max-w-2xl px-4 py-6 ${!user ? "mt-2" : ""}`}>
+      {isPatient ? <PatientNav /> : !user && <PublicNav />}
+      <div className={`mx-auto max-w-2xl px-4 py-6 ${!user || isPatient ? "mt-2" : ""}`}>
         <div className="space-y-4">
           {/* Header */}
           <Card className="overflow-hidden">

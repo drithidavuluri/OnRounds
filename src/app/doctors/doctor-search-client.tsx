@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FollowButton } from "@/components/profile/follow-button";
 import { getInitials } from "@/lib/utils";
 import { Search, MapPin } from "lucide-react";
 import { HYDERABAD_AREAS } from "@/lib/constants";
@@ -28,9 +29,11 @@ interface Props {
   doctors: Doctor[];
   specializations: { id: string; name: string }[];
   initialQuery: { q?: string; spec?: string; area?: string };
+  currentUserId?: string | null;
+  followingIds?: string[];
 }
 
-export function DoctorSearchClient({ doctors, initialQuery }: Props) {
+export function DoctorSearchClient({ doctors, initialQuery, currentUserId, followingIds = [] }: Props) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery.q ?? "");
   const [area, setArea] = useState(initialQuery.area ?? "");
@@ -44,6 +47,8 @@ export function DoctorSearchClient({ doctors, initialQuery }: Props) {
       router.push(`/doctors?${params.toString()}`);
     });
   }
+
+  const showFollow = currentUserId !== undefined;
 
   return (
     <div>
@@ -94,29 +99,38 @@ export function DoctorSearchClient({ doctors, initialQuery }: Props) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {doctors.map((doc) => (
-            <Link key={doc.id} href={`/doctors/${doc.slug}`} className="card p-4 hover:shadow-md transition-shadow">
+            <div key={doc.id} className="card p-4 hover:shadow-md transition-shadow">
               <div className="flex items-start gap-3">
-                <Avatar className="h-12 w-12 flex-shrink-0">
-                  {doc.avatar_url && <AvatarImage src={doc.avatar_url} alt={doc.full_name} />}
-                  <AvatarFallback className="text-sm">{getInitials(doc.full_name)}</AvatarFallback>
-                </Avatar>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <p className="font-semibold text-sm text-text-primary">{doc.full_name}</p>
-                    {doc.is_verified && <Badge variant="approved" className="text-xs px-1.5 py-0">✓</Badge>}
+                <Link href={`/doctors/${doc.slug}`} className="flex items-start gap-3 flex-1 min-w-0">
+                  <Avatar className="h-12 w-12 flex-shrink-0">
+                    {doc.avatar_url && <AvatarImage src={doc.avatar_url} alt={doc.full_name} />}
+                    <AvatarFallback className="text-sm">{getInitials(doc.full_name)}</AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <p className="font-semibold text-sm text-text-primary">{doc.full_name}</p>
+                      {doc.is_verified && <Badge variant="approved" className="text-xs px-1.5 py-0">✓</Badge>}
+                    </div>
+                    {doc.headline && <p className="text-xs text-text-secondary line-clamp-2 mt-0.5">{doc.headline}</p>}
+                    {doc.location_area && (
+                      <p className="text-xs text-text-light mt-1 flex items-center gap-1">
+                        <MapPin className="h-3 w-3" />{doc.location_area}, {doc.location_city}
+                      </p>
+                    )}
+                    {doc.years_of_experience && (
+                      <p className="text-xs text-text-light">{doc.years_of_experience}+ Years Experience</p>
+                    )}
                   </div>
-                  {doc.headline && <p className="text-xs text-text-secondary line-clamp-2 mt-0.5">{doc.headline}</p>}
-                  {doc.location_area && (
-                    <p className="text-xs text-text-light mt-1 flex items-center gap-1">
-                      <MapPin className="h-3 w-3" />{doc.location_area}, {doc.location_city}
-                    </p>
-                  )}
-                  {doc.years_of_experience && (
-                    <p className="text-xs text-text-light">{doc.years_of_experience}+ Years Experience</p>
-                  )}
-                </div>
+                </Link>
+                {showFollow && (
+                  <FollowButton
+                    targetId={doc.id}
+                    currentUserId={currentUserId ?? null}
+                    initialFollowing={followingIds.includes(doc.id)}
+                  />
+                )}
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
