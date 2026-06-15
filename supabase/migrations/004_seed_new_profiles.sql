@@ -154,7 +154,7 @@ end $$;
 insert into doctor_profiles (
   id, full_name, slug, headline, bio,
   location_city, location_area,
-  years_of_experience, current_role,
+  years_of_experience, doctor_role,
   languages, is_profile_complete, is_verified,
   follower_count, following_count, connection_count
 ) values

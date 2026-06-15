@@ -230,7 +230,7 @@ insert into doctor_profiles (
   id, full_name, slug, headline, bio,
   phone, location_city, location_area,
   registration_number, registration_council,
-  years_of_experience, current_role,
+  years_of_experience, doctor_role,
   languages, is_profile_complete, is_verified,
   follower_count, following_count, connection_count
 ) values

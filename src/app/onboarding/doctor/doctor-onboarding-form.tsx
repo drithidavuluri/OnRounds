@@ -25,7 +25,7 @@ const schema = z.object({
   registration_number: z.string().min(1, "Registration number is required"),
   registration_council: z.string().min(1, "Medical council is required"),
   years_of_experience: z.string().optional(),
-  current_role: z.string().optional(),
+  doctor_role: z.string().optional(),
   primary_specialization: z.string().min(1, "Select at least one specialization"),
 });
 
@@ -56,7 +56,7 @@ export function DoctorOnboardingForm({ userId }: { userId: string }) {
       registration_number: data.registration_number,
       registration_council: data.registration_council,
       years_of_experience: data.years_of_experience ? parseInt(data.years_of_experience, 10) : null,
-      current_role: data.current_role || null,
+      doctor_role: data.doctor_role || null,
       is_profile_complete: true,
     });
 
@@ -125,7 +125,7 @@ export function DoctorOnboardingForm({ userId }: { userId: string }) {
 
           <div className="space-y-1.5">
             <Label>Current role</Label>
-            <Select onValueChange={(v) => setValue("current_role", v)}>
+            <Select onValueChange={(v) => setValue("doctor_role", v)}>
               <SelectTrigger>
                 <SelectValue placeholder="Select your current role" />
               </SelectTrigger>

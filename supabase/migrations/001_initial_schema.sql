@@ -65,7 +65,7 @@ create table doctor_profiles (
   registration_number text,
   registration_council text,
   years_of_experience integer,
-  current_role        text,
+  doctor_role        text,
   languages           text[],
   is_profile_complete boolean not null default false,
   is_verified         boolean not null default false,

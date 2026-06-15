@@ -81,7 +81,7 @@ export interface Database {
           registration_number: string | null;
           registration_council: string | null;
           years_of_experience: number | null;
-          current_role: string | null;
+          doctor_role: string | null;
           languages: string[] | null;
           is_profile_complete: boolean;
           is_verified: boolean;
@@ -106,7 +106,7 @@ export interface Database {
           registration_number?: string | null;
           registration_council?: string | null;
           years_of_experience?: number | null;
-          current_role?: string | null;
+          doctor_role?: string | null;
           languages?: string[] | null;
           is_profile_complete?: boolean;
           is_verified?: boolean;
