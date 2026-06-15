@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Mail } from "lucide-react";
 import type { UserRole } from "@/types/database";
 
 const signupSchema = z.object({
@@ -35,6 +36,7 @@ type SignupFormData = z.infer<typeof signupSchema>;
 export function SignupForm() {
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<UserRole>("doctor");
+  const [emailSent, setEmailSent] = useState("");
   const router = useRouter();
 
   const {
@@ -66,9 +68,31 @@ export function SignupForm() {
       return;
     }
 
-    toast.success("Account created! Check your email to confirm your address.");
-    router.push(data.role === "doctor" ? "/onboarding/doctor" : "/onboarding/hospital");
-    router.refresh();
+    setEmailSent(data.email);
+    setLoading(false);
+  }
+
+  if (emailSent) {
+    return (
+      <div className="text-center space-y-4">
+        <div className="flex justify-center">
+          <div className="p-4 bg-brand-violet/20 rounded-full">
+            <Mail className="h-10 w-10 text-brand-plum" />
+          </div>
+        </div>
+        <h2 className="text-xl font-bold text-text-primary">Check your email</h2>
+        <p className="text-text-secondary text-sm">
+          We sent a confirmation link to <span className="font-medium text-text-primary">{emailSent}</span>.
+          Click the link in the email to activate your account.
+        </p>
+        <p className="text-xs text-text-light">
+          Didn&apos;t receive it? Check your spam folder.
+        </p>
+        <Link href="/login" className="block text-sm text-brand-plum font-medium hover:underline mt-2">
+          Back to Sign In
+        </Link>
+      </div>
+    );
   }
 
   return (
