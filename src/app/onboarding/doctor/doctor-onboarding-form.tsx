@@ -22,8 +22,8 @@ const schema = z.object({
   bio: z.string().max(1000).optional(),
   phone: z.string().optional(),
   location_area: z.string().optional(),
-  registration_number: z.string().min(1, "Registration number is required"),
-  registration_council: z.string().min(1, "Medical council is required"),
+  registration_number: z.string().optional(),
+  registration_council: z.string().optional(),
   years_of_experience: z.string().optional(),
   doctor_role: z.string().optional(),
   primary_specialization: z.string().min(1, "Select at least one specialization"),
@@ -53,11 +53,12 @@ export function DoctorOnboardingForm({ userId }: { userId: string }) {
       phone: data.phone || null,
       location_city: "Hyderabad",
       location_area: data.location_area || null,
-      registration_number: data.registration_number,
-      registration_council: data.registration_council,
+      registration_number: data.registration_number || null,
+      registration_council: data.registration_council || null,
       years_of_experience: data.years_of_experience ? parseInt(data.years_of_experience, 10) : null,
       doctor_role: data.doctor_role || null,
       is_profile_complete: true,
+      is_verified: !!(data.registration_number && data.registration_council),
     });
 
     if (error) {
@@ -142,12 +143,12 @@ export function DoctorOnboardingForm({ userId }: { userId: string }) {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="registration_number">Registration number *</Label>
-              <Input id="registration_number" placeholder="MCI-2010-XX-0000" {...register("registration_number")} error={errors.registration_number?.message} />
+              <Label htmlFor="registration_number">Registration number <span className="text-text-light text-xs">(optional — adds verified ✓)</span></Label>
+              <Input id="registration_number" placeholder="MCI-2010-XX-0000" {...register("registration_number")} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="registration_council">Medical council *</Label>
-              <Input id="registration_council" placeholder="Telangana Medical Council" {...register("registration_council")} error={errors.registration_council?.message} />
+              <Label htmlFor="registration_council">Medical council <span className="text-text-light text-xs">(optional)</span></Label>
+              <Input id="registration_council" placeholder="Telangana Medical Council" {...register("registration_council")} />
             </div>
           </div>
         </CardContent>
