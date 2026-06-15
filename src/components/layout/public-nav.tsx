@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "/doctors", label: "Find Doctors" },
   { href: "/hospitals", label: "Hospitals" },
-  { href: "/about", label: "About" },
 ];
 
 export function PublicNav() {
