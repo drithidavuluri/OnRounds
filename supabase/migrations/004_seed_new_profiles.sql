@@ -77,7 +77,7 @@ insert into hospital_profiles (
   false,
   true
 )
-on conflict (id) do nothing;
+on conflict do nothing;
 
 -- Departments for new hospitals
 insert into hospital_departments (hospital_id, department_id) values

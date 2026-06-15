@@ -96,7 +96,8 @@ insert into hospital_profiles (
   550,
   true,
   true
-);
+)
+on conflict do nothing;
 
 -- ============================================================
 -- HOSPITAL DEPARTMENTS
