@@ -18,14 +18,14 @@ export default async function NetworkPage() {
 
   // Who I follow
   const { data: followingRows } = await supabase
-    .from("follows")
+    .from("doctor_follows")
     .select("following_id")
     .eq("follower_id", user.id);
   const followingIds = (followingRows ?? []).map((r) => r.following_id);
 
   // Who follows me
   const { data: followerRows } = await supabase
-    .from("follows")
+    .from("doctor_follows")
     .select("follower_id")
     .eq("following_id", user.id);
   const followerIds = (followerRows ?? []).map((r) => r.follower_id);

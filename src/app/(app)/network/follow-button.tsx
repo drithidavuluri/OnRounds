@@ -21,7 +21,7 @@ export function FollowButton({ targetId, currentUserId, initialFollowing }: Prop
 
     if (following) {
       const { error } = await supabase
-        .from("follows")
+        .from("doctor_follows")
         .delete()
         .eq("follower_id", currentUserId)
         .eq("following_id", targetId);
@@ -29,7 +29,7 @@ export function FollowButton({ targetId, currentUserId, initialFollowing }: Prop
       else { setFollowing(false); }
     } else {
       const { error } = await supabase
-        .from("follows")
+        .from("doctor_follows")
         .insert({ follower_id: currentUserId, following_id: targetId });
       if (error) { toast.error("Failed to follow"); }
       else {

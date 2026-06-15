@@ -517,41 +517,6 @@ export interface Database {
         Relationships: Relationships;
       };
 
-      follows: {
-        Row: {
-          follower_id: string;
-          following_id: string;
-          created_at: string;
-        };
-        Insert: {
-          follower_id: string;
-          following_id: string;
-          created_at?: string;
-        };
-        Update: Partial<Database["public"]["Tables"]["follows"]["Insert"]>;
-        Relationships: Relationships;
-      };
-
-      connections: {
-        Row: {
-          id: string;
-          requester_id: string;
-          recipient_id: string;
-          status: ConnectionStatus;
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id?: string;
-          requester_id: string;
-          recipient_id: string;
-          status?: ConnectionStatus;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: Partial<Database["public"]["Tables"]["connections"]["Insert"]>;
-        Relationships: Relationships;
-      };
     };
     Views: {
       [_ in never]: never;
