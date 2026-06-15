@@ -105,18 +105,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 px-4 bg-brand-plum">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-bold text-white mb-3">Ready to join OnRounds?</h2>
-          <p className="text-white/70 mb-6">Join medical professionals across Hyderabad</p>
-          <Button size="lg" className="bg-white text-brand-plum hover:bg-white/90" asChild>
-            <Link href="/signup">Create Account</Link>
-          </Button>
-        </div>
-      </section>
-
-      <footer className="py-8 px-4 border-t border-border/50 text-center">
+<footer className="py-8 px-4 border-t border-border/50 text-center">
         <p className="text-sm text-text-light">© {new Date().getFullYear()} OnRounds. All rights reserved.</p>
       </footer>
     </div>
