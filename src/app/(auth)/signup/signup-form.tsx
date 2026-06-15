@@ -68,7 +68,8 @@ export function SignupForm() {
       return;
     }
 
-    setEmailSent(data.email);
+    const role = data.role;
+    setEmailSent(role);
     setLoading(false);
   }
 
@@ -80,17 +81,16 @@ export function SignupForm() {
             <Mail className="h-10 w-10 text-brand-plum" />
           </div>
         </div>
-        <h2 className="text-xl font-bold text-text-primary">Check your email</h2>
+        <h2 className="text-xl font-bold text-text-primary">Account created!</h2>
         <p className="text-text-secondary text-sm">
-          We sent a confirmation link to <span className="font-medium text-text-primary">{emailSent}</span>.
-          Click the link in the email to activate your account.
+          Welcome to OnRounds. Click below to set up your profile.
         </p>
-        <p className="text-xs text-text-light">
-          Didn&apos;t receive it? Check your spam folder.
-        </p>
-        <Link href="/login" className="block text-sm text-brand-plum font-medium hover:underline mt-2">
-          Back to Sign In
-        </Link>
+        <Button
+          className="w-full"
+          onClick={() => router.push(emailSent === "doctor" ? "/onboarding/doctor" : "/onboarding/hospital")}
+        >
+          Continue to Profile Setup
+        </Button>
       </div>
     );
   }
